@@ -48,7 +48,7 @@ body[data-tema=jun] #c-jun, body[data-tema=com] #c-com{opacity:1}
 .d.activa{opacity:1;visibility:visible;transition:opacity 1.1s .45s,visibility 0s}
 .d .bg{position:absolute;inset:0;overflow:hidden}
 /* logo Indurama en la esquina superior derecha (en las diapos que no lo tienen ya en el centro) */
-.logo-esq{position:absolute;top:34px;right:56px;width:190px;z-index:17;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.logo-esq{position:absolute;top:98px;right:40px;width:110px;z-index:17;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
 .d .bg>video,.d .bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* polaroids de ciudades (2026) */
 .pola{position:absolute;width:400px;padding:14px 14px 0;background:#f4efe4;box-shadow:0 26px 50px rgba(0,0,0,.75);opacity:0;transform:var(--rot)}
@@ -420,6 +420,16 @@ body.guia #num{display:block}
 .r26-stats[style*="--cols:2"] .r26-grid span{font-size:26px}
 .r26-stats[style*="--cols:2"] .r26-grid b{font-size:52px}
 .r26-foto .slot{inset:0}
+/* etiqueta dentro de la foto (ANTES / AHORA / PUNTO CALIENTE) y foto del antes en gris */
+.r26-lbl{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 0 10px;text-align:center;font:700 24px CormSC;letter-spacing:7px;color:#f3dc9a;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));text-shadow:0 2px 6px #000}
+.r26-gris{border-color:rgba(170,175,185,.6)}
+.r26-gris .slot img{filter:grayscale(1) brightness(.62) contrast(.9)}
+.r26-gris .r26-lbl{color:#c9ccd2}
+.r26-flecha{position:absolute;top:165px;font:400 64px Arial;color:#e8c77a;text-shadow:0 0 20px rgba(255,190,90,.7)}
+/* resaltar una categoría en el panel (Lima Sur: refrigeración) */
+.r26-grid .r26-off{opacity:.42}
+.r26-grid .r26-on span{color:#ffe7a6}
 .r26-accion{display:flex;align-items:baseline;gap:20px;margin-top:6px}
 .r26-accion small{font:700 22px CormSC;letter-spacing:8px;color:#e8c77a;white-space:nowrap}
 .r26-accion div{text-wrap:balance;font:500 italic 40px/1.3 Playfair;color:#fff3dc;text-shadow:0 2px 14px #000}
@@ -601,15 +611,15 @@ body.guia #num{display:block}
   </section>
 
   <!-- 14-1 … 14-6 · 2026: QUÉ HIZO CADA REGIÓN (textos de REGIONES_ACCIONES.txt). Fotos: recursos/2026 <REGIÓN> 1.jpg, 2.jpg… -->
-  <section class="d" data-tema="jun" data-f="14-1" data-musica="media/musica_jungla_fase.mp3" data-vol="bajo" data-nota="Región LIMA NORTE: fotos en recursos/2026 LIMA NORTE 1.jpg, 2.jpg…">
+  <section class="d" data-tema="jun" data-f="14-1" data-musica="media/musica_jungla_fase.mp3" data-vol="bajo" data-nota="Región LIMA NORTE: ANTES (gris) = 2026 LIMA NORTE ANTES.jpg · DESPUÉS = 2026 LIMA NORTE 1.jpg">
     <div class="bg"></div><div class="capa-oscura" style="background:rgba(0,0,0,.3)"></div>
     <div class="r26-animal"><video src="media/LOBO_loop.mp4" muted loop playsinline></video></div>
     <div class="r26-lado">
       <div class="r26-clan an" style="--i:0"><i></i>LOS LOBOS</div>
       <div class="r26-reg zoom" style="--i:1">LIMA NORTE</div>
       <div class="an" style="--i:3"><div class="r26-tienda"><small>TIENDA</small><b>RIPLEY SAN MIGUEL</b></div></div>
-      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:840px;height:410px"><div class="slot" data-r="2026 LIMA NORTE 1" data-desc="Foto 1 · LIMA NORTE"></div></div><div class="r26-stats an" style="--i:7;left:870px;width:380px;--cols:1"><em>PARTICIPACIÓN EN PISO</em><div class="r26-grid"><div><span>Cocinas</span><b>36<small>%</small></b></div><div><span>Refrigeración</span><b>22<small>%</small></b></div><div><span>Lavado</span><b>13<small>%</small></b></div></div></div></div>
-      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Lideramos la exhibición de cocinas y vamos por refrigeración y lavado.</div></div>
+      <div class="r26-fotos"><div class="r26-foto r26-gris an" style="--i:5;left:0px;top:0px;width:470px;height:410px"><div class="slot" data-r="2026 LIMA NORTE ANTES" data-desc="Antes · LIMA NORTE"></div><div class="r26-lbl">ANTES</div></div><div class="r26-flecha an" style="--i:6;left:483px">›</div><div class="r26-foto an" style="--i:7;left:530px;top:0px;width:600px;height:410px"><div class="slot" data-r="2026 LIMA NORTE 1" data-desc="Después · LIMA NORTE"></div><div class="r26-lbl">DESPUÉS</div></div></div>
+      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>No solo crecimos en metros de piso: también ganamos los puntos calientes de la tienda.</div></div>
     </div>
   </section>
   <section class="d" data-tema="jun" data-f="14-2" data-musica="media/musica_jungla_fase.mp3" data-vol="bajo" data-nota="Región LIMA SUR: fotos en recursos/2026 LIMA SUR 1.jpg, 2.jpg…">
@@ -619,8 +629,8 @@ body.guia #num{display:block}
       <div class="r26-clan an" style="--i:0"><i></i>LOS HALCONES</div>
       <div class="r26-reg zoom" style="--i:1">LIMA SUR</div>
       <div class="an" style="--i:3"><div class="r26-tienda"><small>TIENDA</small><b>METRO PRÓCERES</b></div></div>
-      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:300px;height:410px"><div class="slot" data-r="2026 LIMA SUR 1" data-desc="Foto 1 · LIMA SUR"></div></div><div class="r26-foto an" style="--i:6;left:320px;top:0px;width:300px;height:410px"><div class="slot" data-r="2026 LIMA SUR 2" data-desc="Foto 2 · LIMA SUR"></div></div><div class="r26-stats an" style="--i:7;left:650px;width:600px;--cols:2"><em>PARTICIPACIÓN EN PISO</em><div class="r26-grid"><div><span>Cocinas</span><b>40<small>%</small></b></div><div><span>Refrigeración</span><b>40<small>%</small></b></div><div><span>Lavado</span><b>16<small>%</small></b></div><div><span>Congeladoras</span><b>50<small>%</small></b></div></div></div></div>
-      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Ganamos la confianza de la tienda, implementamos módulos y conquistamos nuevos espacios.</div></div>
+      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:560px;height:410px"><div class="slot" data-r="2026 LIMA SUR 3" data-desc="Refrigeración · LIMA SUR"></div></div><div class="r26-foto an" style="--i:6;left:580px;top:0px;width:270px;height:410px"><div class="slot" data-r="2026 LIMA SUR 2" data-desc="Foto 2 · LIMA SUR"></div></div><div class="r26-stats an" style="--i:7;left:870px;width:380px;--cols:1"><em>PARTICIPACIÓN EN PISO</em><div class="r26-grid"><div class="r26-off"><span>Cocinas</span><b>40<small>%</small></b></div><div class="r26-on"><span>Refrigeración</span><b>40<small>%</small></b></div><div class="r26-off"><span>Lavado</span><b>16<small>%</small></b></div><div class="r26-off"><span>Congeladoras</span><b>50<small>%</small></b></div></div></div></div>
+      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Somos líderes en el flooring de refrigeración: la marca con más piso en la categoría.</div></div>
     </div>
   </section>
   <section class="d" data-tema="jun" data-f="14-3" data-musica="media/musica_jungla_fase.mp3" data-vol="bajo" data-nota="Región LIMA CENTRO: fotos en recursos/2026 LIMA CENTRO 1.jpg, 2.jpg…">
@@ -630,8 +640,8 @@ body.guia #num{display:block}
       <div class="r26-clan an" style="--i:0"><i></i>LOS LEONES</div>
       <div class="r26-reg zoom" style="--i:1">LIMA CENTRO</div>
       <div class="an" style="--i:3"><div class="r26-tienda"><small>TIENDA</small><b>OECHSLE CENTRO CÍVICO</b></div></div>
-      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:400px;height:410px"><div class="slot" data-r="2026 LIMA CENTRO 1" data-desc="Foto 1 · LIMA CENTRO"></div></div><div class="r26-foto an" style="--i:6;left:425px;top:0px;width:400px;height:410px"><div class="slot" data-r="2026 LIMA CENTRO 2" data-desc="Foto 2 · LIMA CENTRO"></div></div><div class="r26-foto an" style="--i:7;left:850px;top:0px;width:400px;height:410px"><div class="slot" data-r="2026 LIMA CENTRO 3" data-desc="Foto 3 · LIMA CENTRO"></div></div></div>
-      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Un flooring afianzado: muebles propios, más piso frente a otras marcas y ventas firmes.</div></div>
+      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:615px;height:410px"><div class="slot" data-r="2026 LIMA CENTRO 2" data-desc="Foto 2 · LIMA CENTRO"></div></div><div class="r26-foto an" style="--i:6;left:635px;top:0px;width:615px;height:410px"><div class="slot" data-r="2026 LIMA CENTRO 3" data-desc="Foto 3 · LIMA CENTRO"></div></div></div>
+      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Ingresamos con fuerza en una categoría nueva: los PEDs.</div></div>
     </div>
   </section>
   <section class="d" data-tema="jun" data-f="14-4" data-musica="media/musica_jungla_fase.mp3" data-vol="bajo" data-nota="Región SUR · ORIENTE: fotos en recursos/2026 SUR ORIENTE 1.jpg, 2.jpg…">
@@ -641,8 +651,8 @@ body.guia #num{display:block}
       <div class="r26-clan an" style="--i:0"><i></i>LAS PIRAÑAS</div>
       <div class="r26-reg zoom" style="--i:1">SUR · ORIENTE</div>
       <div class="an" style="--i:3"><div class="r26-tienda"><small>TIENDA</small><b>ESTILOS · AREQUIPA</b></div></div>
-      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:540px;height:410px"><div class="slot" data-r="2026 SUR ORIENTE 1" data-desc="Foto 1 · SUR · ORIENTE"></div></div><div class="r26-foto an" style="--i:6;left:560px;top:0px;width:290px;height:197px"><div class="slot" data-r="2026 SUR ORIENTE 2" data-desc="Foto 2 · SUR · ORIENTE"></div></div><div class="r26-foto an" style="--i:7;left:560px;top:213px;width:290px;height:197px"><div class="slot" data-r="2026 SUR ORIENTE 3" data-desc="Foto 3 · SUR · ORIENTE"></div></div><div class="r26-stats an" style="--i:7;left:875px;width:375px;--cols:1"><em>PARTICIPACIÓN EN PISO</em><div class="r26-grid"><div><span>Cocinas</span><b>42<small>%</small></b></div><div><span>Refrigeración</span><b>27<small>%</small></b></div><div><span>Lavado</span><b>19<small>%</small></b></div></div></div></div>
-      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Un equipo de promotores comprometido convirtió el trabajo en piso en resultados.</div></div>
+      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:540px;height:410px"><div class="slot" data-r="2026 SUR ORIENTE 3" data-desc="Lavadoras · SUR · ORIENTE"></div></div><div class="r26-foto an" style="--i:6;left:560px;top:0px;width:290px;height:197px"><div class="slot" data-r="2026 SUR ORIENTE 2" data-desc="Foto 2 · SUR · ORIENTE"></div></div><div class="r26-foto an" style="--i:7;left:560px;top:213px;width:290px;height:197px"><div class="slot" data-r="2026 SUR ORIENTE 1" data-desc="Cocinas · SUR · ORIENTE"></div></div><div class="r26-stats an" style="--i:7;left:875px;width:375px;--cols:1"><em>PARTICIPACIÓN EN PISO</em><div class="r26-grid"><div class="r26-off"><span>Cocinas</span><b>42<small>%</small></b></div><div class="r26-off"><span>Refrigeración</span><b>27<small>%</small></b></div><div class="r26-on"><span>Lavado</span><b>19<small>%</small></b></div></div></div></div>
+      <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Nuestra fuerza está en lavado: un flooring de lavadoras que hoy destaca en la tienda.</div></div>
     </div>
   </section>
   <section class="d" data-tema="jun" data-f="14-5" data-musica="media/musica_jungla_fase.mp3" data-vol="bajo" data-nota="Región CENTRO NSCH: fotos en recursos/2026 CENTRO NSCH 1.jpg, 2.jpg…">
@@ -652,7 +662,7 @@ body.guia #num{display:block}
       <div class="r26-clan an" style="--i:0"><i></i>LOS JAGUARES</div>
       <div class="r26-reg zoom" style="--i:1">CENTRO NSCH</div>
       <div class="an" style="--i:3"><div class="r26-tienda"><small>TIENDA</small><b>OECHSLE ICA</b></div></div>
-      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:760px;height:410px"><div class="slot" data-r="2026 CENTRO NSCH 1" data-desc="Foto 1 · CENTRO NSCH"></div></div><div class="r26-foto an" style="--i:6;left:780px;top:0px;width:470px;height:197px"><div class="slot" data-r="2026 CENTRO NSCH 2" data-desc="Foto 2 · CENTRO NSCH"></div></div><div class="r26-foto an" style="--i:7;left:780px;top:213px;width:470px;height:197px"><div class="slot" data-r="2026 CENTRO NSCH 3" data-desc="Foto 3 · CENTRO NSCH"></div></div></div>
+      <div class="r26-fotos"><div class="r26-foto an" style="--i:5;left:0px;top:0px;width:760px;height:410px"><div class="slot" data-r="2026 CENTRO NSCH 2" data-desc="Congeladoras · CENTRO NSCH"></div></div><div class="r26-foto an" style="--i:6;left:780px;top:0px;width:470px;height:197px"><div class="slot" data-r="2026 CENTRO NSCH 1" data-desc="Cocinas · CENTRO NSCH"></div></div><div class="r26-foto an" style="--i:7;left:780px;top:213px;width:470px;height:197px"><div class="slot" data-r="2026 CENTRO NSCH 3" data-desc="Foto 3 · CENTRO NSCH"></div></div></div>
       <div class="r26-accion an" style="--i:9"><small>LA ACCIÓN</small><div>Vendiendo por kiosko abrimos categorías nuevas, y hoy las congeladoras siguen en piso.</div></div>
     </div>
   </section>
