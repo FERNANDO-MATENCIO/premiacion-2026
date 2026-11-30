@@ -47,6 +47,8 @@ body[data-tema=jun] #c-jun, body[data-tema=com] #c-com{opacity:1}
 .d{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 .d.activa{opacity:1;visibility:visible;transition:opacity 1.1s .45s,visibility 0s}
 .d .bg{position:absolute;inset:0;overflow:hidden}
+/* logo Indurama en la esquina superior derecha (en las diapos que no lo tienen ya en el centro) */
+.logo-esq{position:absolute;top:34px;right:56px;width:190px;z-index:17;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
 .d .bg>video,.d .bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* polaroids de ciudades (2026) */
 .pola{position:absolute;width:400px;padding:14px 14px 0;background:#f4efe4;box-shadow:0 26px 50px rgba(0,0,0,.75);opacity:0;transform:var(--rot)}
@@ -782,6 +784,7 @@ function ciclo(d){ const m=d.querySelector(".montaje[data-ms]"); if(!m) return; 
   const paso=()=>{ cl.forEach((c,i)=>c.classList.toggle("on",i===k)); const v=cl[k].querySelector("video"); v.currentTime=0; v.play().catch(()=>{});
     k=(k+1)%cl.length; timers.push(setTimeout(paso,+m.dataset.ms)); }; paso(); }
 const diapos=[...document.querySelectorAll(".d")];
+diapos.forEach(d=>{ if(["00","08","18"].includes(d.dataset.f)) return; const i=document.createElement("img"); i.className="logo-esq"; i.src="media/indurama-logo-blanco.png"; i.alt="Indurama"; d.appendChild(i); });
 diapos.forEach(d=>{
   const bg=d.querySelector(".bg");
   if(bg.classList.contains("montaje")){ d.estadoFondo="tema"; }
@@ -1013,7 +1016,11 @@ const retroceder=()=>{ if(actual>0) ir(actual-1); };
 /* ===== MÚSICA: suena solo en las diapos con data-musica (portada y portada de cada fase);
    al avanzar a otra diapo se desvanece en 2 s ===== */
 const MUS_VOL=.9, MUS_BAJO=.15, MUSICAS={};   // portada de la fase: fuerte · resto de la fase: de fondo mientras se habla
-const volDiapo=()=>silencio?0:(diapos[actual]&&diapos[actual].dataset.vol==="bajo"?MUS_BAJO:MUS_VOL);
+const volDiapo=()=>silencio?0:(diapos[actual]&&(diapos[actual].dataset.vol==="bajo"||diapos[actual]._bajada)?MUS_BAJO:MUS_VOL);
+/* portadas (inicio y portada de cada fase): la música suena fuerte 5 s y luego baja al volumen de fondo */
+const PORTADAS=["00","04","08","12"], PORTADA_SEG=5; let tPortada=0;
+function bajarPortada(d){ clearTimeout(tPortada); d._bajada=false;
+  tPortada=setTimeout(()=>{ if(diapos[actual]!==d) return; d._bajada=true; const a=musicaActual(); if(a&&!a.paused) fundir(a,volDiapo(),2); }, PORTADA_SEG*1000); }
 diapos.forEach(d=>{ const src=d.dataset.musica; if(src&&!MUSICAS[src]){ const a=new Audio(src); a.loop=true; a.preload="auto"; a._fade=0; MUSICAS[src]=a; } });
 function fundir(a,obj,dur,fin){ cancelAnimationFrame(a._fade); const v0=a.volume, t0=performance.now();
   const paso=t=>{ const k=Math.min(1,(t-t0)/(dur*1000)); a.volume=Math.max(0,Math.min(1,v0+(obj-v0)*k));
@@ -1021,10 +1028,13 @@ function fundir(a,obj,dur,fin){ cancelAnimationFrame(a._fade); const v0=a.volume
   a._fade=requestAnimationFrame(paso); }
 function musicaFase(){ const src=diapos[actual]&&diapos[actual].dataset.musica, ahora=src&&MUSICAS[src];
   Object.values(MUSICAS).forEach(a=>{ if(a!==ahora&&!a.paused) fundir(a,0,2,()=>a.pause()); });
+  clearTimeout(tPortada);
   if(!ahora) return;
+  const d=diapos[actual], portada=PORTADAS.includes(d.dataset.f);
+  if(portada) d._bajada=false;
   const obj=volDiapo();
-  if(ahora.paused){ ahora.currentTime=0; ahora.volume=0; ahora.play().then(()=>fundir(ahora,volDiapo(),.6)).catch(()=>{}); }
-  else fundir(ahora,obj,obj<ahora.volume?2:.6); }   // al bajar, en 2 s para que no se note el corte
+  if(ahora.paused){ ahora.currentTime=0; ahora.volume=0; ahora.play().then(()=>{ fundir(ahora,volDiapo(),.6); if(portada) bajarPortada(d); }).catch(()=>{}); }
+  else { fundir(ahora,obj,obj<ahora.volume?2:.6); if(portada) bajarPortada(d); } }   // al bajar, en 2 s para que no se note el corte
 const musicaActual=()=>{ const src=diapos[actual]&&diapos[actual].dataset.musica; return src&&MUSICAS[src]; };
 /* el navegador solo deja sonar audio tras el primer clic o tecla: ahí arranca si la diapo tiene música */
 ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{ const a=musicaActual(); if(a&&a.paused) musicaFase(); },{capture:true}));
