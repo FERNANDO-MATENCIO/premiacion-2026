@@ -820,15 +820,16 @@ function tipear(d){ let t=600;
 
 /* clímax (diapo 16): 3.º → 2.º → 1.º → MARCA N.º 1 */
 /* lluvia de polaroids: para sumar fotos, agrégalas a esta lista (archivo en recursos/, texto, v = vertical) */
-const LLUVIA=[["2026_chiclayo.jpg","CHICLAYO"],["2026_exhibicion.jpg","EXHIBICIÓN","v"],["2026_huanuco.jpg","HUÁNUCO"],
-  ["2026_relacionamiento.jpg","RELACIONAMIENTO"],["2026_iquitos.jpg","IQUITOS"],["2026_trujillo.jpg","TRUJILLO"],["2026_huancayo.jpg","HUANCAYO"],["2026_cusco.jpg","CUSCO"]];
+const LLUVIA=[["2026_chiclayo.jpg","CHICLAYO"],["2026_huanuco.jpg","HUÁNUCO"],["2026_relacionamiento.jpg","LIMA NORTE"],["2026_iquitos.jpg","IQUITOS"],
+  ["2026_trujillo.jpg","TRUJILLO"],["2026_huancayo.jpg","HUANCAYO"],["2026_cusco.jpg","CUSCO"],["2026_piura.jpg","PIURA"],["2026_arequipa.jpg","AREQUIPA"],
+  ["2026_ica.jpg","ICA"],["2026_chimbote.jpg","CHIMBOTE"],["2026_lima.jpg","LIMA"],["2026_tarapoto.jpg","TARAPOTO"]];
 function lluvia(d){ d.classList.remove("lleno"); const cont=d.querySelector("#lluvia"); cont.innerHTML="";
   const N=LLUVIA.length, filas=Math.max(2,Math.round(Math.sqrt(N/1.8))), cols=Math.ceil(N/filas);
-  const cw=1640/cols, ch=660/filas, esc=Math.min(1,cw*1.2/380); let sem=7; const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
+  const Y0=175, ALTO=790, cw=1640/cols, ch=ALTO/filas, esc=Math.min(1,cw*.9/380,ch*.9/332);   /* cada foto cabe en su celda: separadas */ let sem=7; const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
   const celdas=LLUVIA.map((_,k)=>k); const orden=[...celdas].sort(()=>rnd()-.5);   // caen en orden mezclado
   let t=600; orden.forEach((k,j)=>{ const [img,txt,o]=LLUVIA[k], v=o==="v", f=Math.floor(k/cols), c=k%cols;
     const fila=LLUVIA.length-f*cols<cols&&f===filas-1?LLUVIA.length-f*cols:cols;      // última fila centrada
-    const x=140+(1640-fila*cw)/2+cw*(c+.5)+(rnd()-.5)*cw*.25, y=250+ch*(f+.5)+(rnd()-.5)*ch*.2, r=(rnd()-.5)*14;
+    const x=140+(1640-fila*cw)/2+cw*(c+.5)+(rnd()-.5)*cw*.08, y=Y0+ch*(f+.5)+(rnd()-.5)*ch*.06, r=(rnd()-.5)*10;
     const w=v?300:380, h=(v?362:264)+12+56; const el=document.createElement("div"); el.className="pola"+(v?" v":"");
     el.style.cssText=`left:${x-w/2}px;top:${y-h/2}px;--rot:rotate(${r.toFixed(1)}deg) scale(${esc.toFixed(2)});z-index:${j+1}`;
     el.innerHTML=`<img src="recursos/${img}" alt=""><b${txt.length>11?' style="font-size:23px;letter-spacing:3px"':""}>${txt}</b>`; cont.appendChild(el);
