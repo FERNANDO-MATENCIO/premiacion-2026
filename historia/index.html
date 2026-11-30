@@ -821,7 +821,7 @@ function tipear(d){ let t=600;
 /* clímax (diapo 16): 3.º → 2.º → 1.º → MARCA N.º 1 */
 /* lluvia de polaroids: para sumar fotos, agrégalas a esta lista (archivo en recursos/, texto, v = vertical) */
 const LLUVIA=[["2026_chiclayo.jpg","CHICLAYO"],["2026_exhibicion.jpg","EXHIBICIÓN","v"],["2026_huanuco.jpg","HUÁNUCO"],
-  ["2026_relacionamiento.jpg","RELACIONAMIENTO"],["2026_iquitos.jpg","IQUITOS"],["2026_trujillo.jpg","TRUJILLO"]];
+  ["2026_relacionamiento.jpg","RELACIONAMIENTO"],["2026_iquitos.jpg","IQUITOS"],["2026_trujillo.jpg","TRUJILLO"],["2026_huancayo.jpg","HUANCAYO"],["2026_cusco.jpg","CUSCO"]];
 function lluvia(d){ d.classList.remove("lleno"); const cont=d.querySelector("#lluvia"); cont.innerHTML="";
   const N=LLUVIA.length, filas=Math.max(2,Math.round(Math.sqrt(N/1.8))), cols=Math.ceil(N/filas);
   const cw=1640/cols, ch=660/filas, esc=Math.min(1,cw*1.2/380); let sem=7; const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
