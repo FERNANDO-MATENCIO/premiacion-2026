@@ -83,6 +83,10 @@ body[data-tema=jun] #c-jun, body[data-tema=com] #c-com{opacity:1}
 .esc .p small{font-size:58px;margin-left:4px}
 .esc .l{font:700 36px Cinzel;letter-spacing:5px;padding-left:5px;color:#f3e2b4;margin-top:8px;opacity:0;transition:opacity .6s .5s}
 .esc.listo .l{opacity:1}
+/* nombre de la fase, debajo del puesto, con la letra de su fase (aparece junto con él) */
+.esc .fz{font:700 25px CormSC;letter-spacing:2px;color:#f0d896;white-space:nowrap;margin-top:14px;opacity:0;transition:opacity .6s .8s}
+.esc .fz::before{content:"";display:block;width:120px;height:1px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,#e8c77a,transparent)}
+.esc.listo .fz{opacity:1}
 .esc.on{box-shadow:inset 0 3px 0 #ffe7a0,0 0 60px rgba(255,200,90,.45)}
 #esc-cl #es3:not(.revela) .p small{display:none}
 #es-logo{position:absolute;width:210px;opacity:0;filter:drop-shadow(0 0 22px rgba(255,220,150,.7));
@@ -709,9 +713,9 @@ body.guia #num{display:block}
       <div class="es-rev es-rayos"></div><div class="es-rev es-estallido"></div>
       <div class="centro" style="top:110px"><div class="j-etq an" style="--i:0">— PARTICIPACIÓN INDURAMA —</div></div>
       <div class="esc" id="es0" style="left:130px;height:240px"><div class="a">2023</div><div class="p"><span class="cnt">0,0</span><small>%</small></div><div class="l">3.º LUGAR</div></div>
-      <div class="esc" id="es1" style="left:560px;height:350px"><div class="a">2024</div><div class="p"><span class="cnt">0,0</span><small>%</small></div><div class="l">3.º LUGAR</div></div>
-      <div class="esc" id="es2" style="left:990px;height:460px"><div class="a">2025</div><div class="p"><span class="cnt">0,0</span><small>%</small></div><div class="l">2.º LUGAR</div></div>
-      <div class="esc" id="es3" style="left:1420px;height:580px"><div class="a">2026</div><div class="p"><span class="cnt">?</span><small>%</small></div><div class="l">1.º LUGAR</div></div>
+      <div class="esc" id="es1" style="left:560px;height:350px"><div class="a">2024</div><div class="p"><span class="cnt">0,0</span><small>%</small></div><div class="l">3.º LUGAR</div><div class="fz"><span class="s-tit" style="font-size:28px;letter-spacing:2px;line-height:1.3">LA GUERRA<br>DE LOS PISOS</span></div></div>
+      <div class="esc" id="es2" style="left:990px;height:460px"><div class="a">2025</div><div class="p"><span class="cnt">0,0</span><small>%</small></div><div class="l">2.º LUGAR</div><div class="fz"><span class="h-tit" style="font-size:38px;letter-spacing:3px;line-height:1.15">LA LIGA<br>INVENCIBLE</span></div></div>
+      <div class="esc" id="es3" style="left:1420px;height:580px"><div class="a">2026</div><div class="p"><span class="cnt">?</span><small>%</small></div><div class="l">1.º LUGAR</div><div class="fz"><span class="j-tit" style="font-size:36px;letter-spacing:2px;line-height:1.15">LA JUNGLA<br>DEL FLOORING</span></div></div>
       <div id="es-brillo"></div>
       <img id="es-logo" src="media/indurama-logo-blanco.png" alt="Indurama">
       <div class="es-rev es-titulo"><span class="es-oro">MARCA<br>N.º <span class="es-num">1</span></span></div>
