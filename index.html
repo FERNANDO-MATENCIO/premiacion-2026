@@ -93,7 +93,7 @@ body.oculto-cursor{cursor:none}
 .placa span{position:relative;z-index:1;display:block;color:var(--tinta);text-align:center;white-space:nowrap;
   text-shadow:0 1px 0 var(--tinta-luz)}
 .zona .placa{padding:12px 92px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
-.zona .placa span{font-family:'Fell',serif;font-weight:400;font-size:56px;letter-spacing:5px;line-height:1.05}
+.zona .placa span{font-family:'Fell',serif;font-weight:400;font-size:56px;letter-spacing:5px;line-height:1.05;-webkit-text-stroke:1.3px var(--tinta)}
 
 /* ---------- Tarjetas ---------- */
 .tarjetas{position:absolute;top:304px;left:0;right:0;display:flex;justify-content:center;gap:76px}
@@ -119,7 +119,7 @@ body.sin-siluetas .silueta{opacity:0}
   background:linear-gradient(115deg,transparent 30%,var(--destello) 50%,transparent 70%);background-size:300% 100%}
 
 .premiado .placa{margin-top:-46px;z-index:2;width:100%;height:80px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 26px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))}
-.premiado .placa span{width:100%;font-family:'Fell',serif;font-weight:400;font-size:44px;letter-spacing:.5px;line-height:1.1}
+.premiado .placa span{width:100%;font-family:'Fell',serif;font-weight:400;font-size:44px;letter-spacing:.5px;line-height:1.1;-webkit-text-stroke:1.3px var(--tinta)}   /* trazo: se lee mejor en pantalla grande */
 .tienda{margin-top:20px;display:flex;align-items:center;gap:16px;font-family:'CormSC',serif;font-weight:700;
   font-size:40px;letter-spacing:4px;color:#fff;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .tienda::before,.tienda::after{content:"";width:42px;height:2px;background:var(--linea)}
@@ -192,11 +192,12 @@ body.sin-siluetas .silueta{opacity:0}
 .p2 .p-prod .sheen{animation-delay:1.2s}
 @keyframes brilloProd{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
 @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.p-txt{margin-top:46px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.p-puesto{font:500 30px/1 'CormSC',serif;letter-spacing:10px;padding-left:10px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.95)) drop-shadow(0 0 10px rgba(0,0,0,.8))}
-.p-nombre{font:400 50px/1 'Fell',serif;letter-spacing:3px;color:#fff;text-transform:uppercase;text-shadow:0 2px 12px #000}
-.p2 .p-nombre{font-size:38px}
-.p-sku{font:500 30px/1 'CormSC',serif;letter-spacing:5px;padding:8px 22px 6px 27px;border-radius:40px;color:#fff6dc;
+.p-txt{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.p-puesto{font:700 36px/1 'CormSC',serif;letter-spacing:9px;padding-left:9px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.95)) drop-shadow(0 0 10px rgba(0,0,0,.8))}
+.p-nombre{font:700 64px/1 'Cinzel',serif;letter-spacing:4px;text-transform:uppercase;background:linear-gradient(180deg,#fff7d1,#f8dc86 30%,#e0ae46 55%,#fbe7a4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.9))}
+.p2 .p-nombre{font-size:50px}
+.p-sku{font:700 34px/1 'Montserrat',sans-serif;letter-spacing:3px;padding:8px 22px 6px 27px;border-radius:40px;color:#fff6dc;
   border:2px solid rgba(var(--c1),.9);background:rgba(0,0,0,.5);box-shadow:0 0 16px rgba(var(--c1),.45)}
 .p2 .p-sku{font-size:23px}
 .diapo.activa .premio.p1{animation:sube 1s 1.3s cubic-bezier(.2,.8,.2,1) both}
@@ -304,13 +305,13 @@ body.sin-siluetas .silueta{opacity:0}
 .emb-lig>div.emb-etq{display:flex;flex-direction:row;align-items:center}
 /* versión J: agrupados por años (15 arriba, 10 abajo), marcos finos. Primero aparece 15 años; 2 s después, los de 10 a la vez */
 .emb-j .emb-lig{position:absolute;opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
-.emb-j .emb-nombre{font-size:40px}
-.emb-j .emb-cargo{min-height:0;margin-top:8px;font-size:22px}
-.emb-j .emb-cargo.largo{font-size:19px;letter-spacing:2px}
+.emb-j .emb-nombre{font-size:50px}
+.emb-j .emb-cargo{min-height:0;margin-top:10px;font-size:34px;font-weight:700;letter-spacing:2px;color:#ecd6a0}
+.emb-j .emb-cargo.largo{font-size:27px;letter-spacing:.5px}
 .emb-grp{position:absolute;display:flex;align-items:center;justify-content:center;gap:18px;opacity:0;transition:opacity .9s ease}
 .emb-grp u{flex:1;height:2px;background:linear-gradient(90deg,transparent,#e8c77a)}.emb-grp u.der{transform:scaleX(-1)}
-.emb-grp .laurel{width:40px;height:62px}
-.emb-grp b{font:700 58px/1 'Cinzel',serif}.emb-grp span{font:700 28px 'CormSC',serif;letter-spacing:10px;color:#e8c77a}
+.emb-grp .laurel{width:46px;height:72px}
+.emb-grp b{font:700 68px/1 'Cinzel',serif}.emb-grp span{font:700 32px 'CormSC',serif;letter-spacing:10px;color:#e8c77a}
 .diapo.activa.emb-j .e15{opacity:1;transform:none;transition-delay:1.2s}
 .diapo.activa.emb-j .e10{opacity:1;transform:none;transition-delay:3.2s}   /* 2 s después de los de 15 años */
 
@@ -518,9 +519,9 @@ DIAPOS.forEach((d,i)=>{
     el.innerHTML=`<img class="logo" src="${LOGO}" alt="Indurama">
       <div class="titulo">${laurel("lg"+i+"a","izq")}<h1>EMBAJADORES DE MARCA</h1>${laurel("lg"+i+"b","der")}</div>
       <div class="puesto"><u></u><i></i><b class="texto-metal">AÑOS QUE CONSTRUYEN LA MARCA</b><i></i><u class="der"></u></div>
-      ${[[15,460,230,1000],[10,260,476,1400]].map(([a,x,y,w],g)=>`<div class="emb-grp e${a}" style="left:${x}px;top:${y}px;width:${w}px">
+      ${[[15,410,228,1100],[10,160,488,1600]].map(([a,x,y,w],g)=>`<div class="emb-grp e${a}" style="left:${x}px;top:${y}px;width:${w}px">
           <u></u>${laurel("lge"+i+g+"a","izq")}<b class="texto-metal">${a}</b><span>AÑOS</span>${laurel("lge"+i+g+"b","der")}<u class="der"></u></div>`).join("")}
-      ${EMBAJADORES.map(([n,c,a],k)=>{ const [x,y,w,h]=k?[150+((k-1)%3)*550,560+Math.floor((k-1)/3)*168,520,138]:[660,312,600,118];
+      ${EMBAJADORES.map(([n,c,a],k)=>{ const [x,y,w,h]=k?[90+((k-1)%3)*590,575+Math.floor((k-1)/3)*205,560,175]:[590,308,740,152];
         return `<div class="emb-lig e${a}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
           <div class="emb-nombre">${n}</div><div class="emb-cargo${c.length>30?" largo":""}">${c}</div></div>`; }).join("")}`;
     esc.appendChild(el); return;
